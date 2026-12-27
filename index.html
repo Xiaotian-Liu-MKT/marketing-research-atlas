@@ -946,7 +946,17 @@ const more=(n,v)=>`<details><summary>${n}</summary>${v}</details>`
 const para=v=>`<p>${esc(v)}</p>`
 function panelHead(s){return `<div class="panelbar">${trail.length?`<button data-do="back" class="tool" aria-label="返回上一项">${icon('left')}</button>`:''}${esc(s)}<div class="spacer"></div><button class="tool" data-do="close" aria-label="关闭详情">${icon('close',21)}</button></div>`}
 // key: `${x.i}/${x.name}`；yt 是 YouTube 视频 ID；start 是起始秒数（可省略）；mins 是时长分钟数（可省略）
-const videos={}
+const videos={
+ '4/门店—周经营面板':{yt:'Acg8jONyu30',mins:10},
+ '4/2×2 双重差分':{yt:'BPPftDnEuqM',mins:10},
+ '4/平行趋势的图形与制度论证':{yt:'nI9boZQM6y4',mins:10},
+ '4/事件研究设计':{yt:'Tiaj8QxBMdA',mins:10},
+ '4/交错实施 DID':{yt:'P7DP2D2PFoU',mins:11},
+ '4/双向固定效应':{yt:'w5Hmrki95o8',mins:10},
+ '4/组别—时期 ATT':{yt:'Ro6b8u46cVk',mins:10},
+ '4/异质性稳健事件研究':{yt:'XYcuyVYlZ8I',mins:10},
+ '4/条件平行趋势设计':{yt:'7Ww90ezagwo',mins:11}
+}
 const videoOf=x=>{const v=videos[x.i+'/'+x.name];return v&&/^[\w-]{11}$/.test(v.yt)?v:null}
 const videoStart=v=>Math.max(0,Math.floor(v.start)||0)
 function videoCover(v){return '<button class="videoCover" data-do="video"><i class="playMark" aria-hidden="true"></i><b>观看讲解视频</b>'+(v.mins?'<small>约 '+esc(v.mins)+' 分钟</small>':'')+'</button>'}
